@@ -91,10 +91,10 @@ export default function UserSwitcherScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   header: { fontSize: 28, fontWeight: '800', color: '#E6EEF8', marginBottom: 12 },
-  row: { flexDirection: 'row', alignItems: 'center', padding: 12, borderRadius: 12, backgroundColor: '#071428', marginBottom: 10 },
+  row: { flexDirection: 'row', alignItems: 'center', padding: 10, borderRadius: 12, backgroundColor: '#071428', marginBottom: 10 },
   activeRow: { borderWidth: 1, borderColor: '#E6EEF8' },
   nameText: { color: '#E6EEF8', fontSize: 16 },
-  removeBtn: { marginLeft: 12, padding: 8, backgroundColor: '#FF6B6B', borderRadius: 8 },
+  removeBtn: { marginLeft: 12, padding: 2, backgroundColor: '#FF6B6B', borderRadius: 9 },
   input: { backgroundColor: '#0b1220', color: '#E6EEF8', padding: 12, borderRadius: 12, borderWidth:1 },
   addBtn: { marginTop: 8, backgroundColor: '#E6EEF8', padding: 12, borderRadius: 12, alignItems: 'center' },
 });

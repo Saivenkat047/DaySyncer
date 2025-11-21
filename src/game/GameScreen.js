@@ -89,22 +89,23 @@ export default function GameScreen({ navigation, route }) {
   return (
     <GradientBackground>
       <View style={styles.container}>
+              <View style={styles.headerRow}>
+        <TouchableOpacity style={styles.crossBtn} activeOpacity={0.8} onPress={() => endGame(true)}>
+          <Ionicons name="close-circle" size={30} color="rgba(255,255,255,0.9)" />
+        </TouchableOpacity>
+              </View>
         {/* Top HUD */}
         <View style={styles.hud}>
           <View style={styles.hudLeft}>
-            <Text style={styles.hudLabel}>High</Text>
+            {/* <Text style={styles.hudLabel}>High</Text> */}
             <Text style={styles.hudValue}>
               {/* optionally read highscore if passed via params or AsyncStorage */}
               {route.params?.highScore ?? '—'}
             </Text>
           </View>
-
-          <View style={styles.hudCenter}>
-            <Text style={styles.title}>Catch the Balls</Text>
-          </View>
-
+          <Text style={{color: '#fff', fontSize:34}}>/</Text>
           <View style={styles.hudRight}>
-            <Text style={styles.hudLabel}>Score</Text>
+            {/* <Text style={styles.hudLabel}>Score</Text> */}
             <Text style={styles.hudValue}>{score}</Text>
           </View>
         </View>
@@ -131,10 +132,6 @@ export default function GameScreen({ navigation, route }) {
         {/* Basket */}
         <Basket basketX={basketX} basketWidth={basketWidth} basketY={basketY} screenWidth={SCREEN_WIDTH} />
 
-        {/* Exit (cross) */}
-        <TouchableOpacity style={styles.crossBtn} activeOpacity={0.8} onPress={() => endGame(true)}>
-          <Ionicons name="close-circle" size={44} color="rgba(255,255,255,0.9)" />
-        </TouchableOpacity>
       </View>
     </GradientBackground>
   );
@@ -142,12 +139,13 @@ export default function GameScreen({ navigation, route }) {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
+  headerRow: { alignItems:'flex-end'},
   hud: {
-    height: 88,
+    // height: 88,
     paddingHorizontal: 14,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    justifyContent: 'center',
   },
   hudLeft: { alignItems: 'flex-start' },
   hudRight: { alignItems: 'flex-end' },
@@ -156,5 +154,5 @@ const styles = StyleSheet.create({
   hudValue: { color: '#fff', fontSize: 20, fontWeight: '700' },
   title: { color: '#fff', fontSize: 16, fontWeight: '800' },
   playArea: { flex: 1 },
-  crossBtn: { position: 'absolute', top: 36, right: 12, zIndex: 20 },
+  crossBtn: { padding:10},
 });

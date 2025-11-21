@@ -41,13 +41,22 @@ export default function HabitListScreen({ navigation }) {
   return (
     <GradientBackground>
       <SafeAreaView style={{ flex: 1, padding: 20 }}>
-      {/* <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-  <Text style={styles.header}>My Habits</Text>
-  <TouchableOpacity onPress={() => navigation.navigate('Users')} style={{ padding: 8}}>
-<Text style={{ color: '#9FB4C8', marginBottom: 12 }}>Signed in as {userName || '—'}</Text>
-    <Ionicons name="person-circle" size={28} color="#E6EEF8" />
+<View style={styles.headerRow}>
+  <TouchableOpacity
+    onPress={() => navigation.openDrawer()}
+    // style={styles.menuButton}
+    hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+    accessibilityRole="button"
+    accessibilityLabel="Open menu"
+  >
+    <Ionicons name="menu" size={26} color="#E6EEF8" />
   </TouchableOpacity>
-</View> */}
+
+  <Text style={styles.header}>My Habits</Text>
+
+  {/* invisible spacer so title stays visually centered */}
+  <View style={styles.rightSpacer} />
+</View>
 
         <FlatList
           data={habits}
@@ -56,7 +65,7 @@ export default function HabitListScreen({ navigation }) {
           renderItem={({ item }) => (
             <HabitCard
               habit={item}
-              onPress={() => navigation.navigate('Detail', { id: item.id })}
+              onPress={() => navigation.navigate('HabitDetail', { id: item.id })}
               onToggle={() => toggleToday(item.id)}
             />
           )}
@@ -132,12 +141,13 @@ export default function HabitListScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  header: {
-    fontSize: 34,
-    fontWeight: '800',
-    color: '#E6EEF8',
-    marginBottom: 12,
-  },
+header: {
+  fontSize: 22,
+  fontWeight: '700',
+  color: '#E6EEF8', // color: '#fff', fontSize: 22, fontWeight: '700' 
+  // textAlign: 'center',
+  // flex: 1,
+},
   modalWrap: {
     flex: 1,
     justifyContent: 'flex-end',
@@ -157,8 +167,8 @@ const styles = StyleSheet.create({
     padding: 12,
     borderRadius: 12,
   },
-  btnPrimary: { backgroundColor: '#E6EEF8', padding: 12, borderRadius: 12 },
-  btnAlt: { backgroundColor: '#152033', padding: 12, borderRadius: 12 },
+  btnPrimary: { backgroundColor: '#E6EEF8', paddingHorizontal: 20, paddingVertical:6, borderRadius: 12 },
+  btnAlt: { backgroundColor: '#6e7277ff', paddingHorizontal: 20, paddingVertical:6, borderRadius: 12 },
   frequencyRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -183,4 +193,21 @@ const styles = StyleSheet.create({
     color: '#0b1220',
     fontWeight: '700',
   },
+  headerRow: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  // justifyContent: 'space-between',
+  gap:12,
+  marginBottom: 12,
+},
+menuButton: {
+  width: 44,
+  height: 44,
+  alignItems: 'center',
+  justifyContent: 'center',
+  marginLeft: -6, // small nudge to balance spacing visually
+},
+rightSpacer: {
+  width: 44, // same width as menuButton to center title visually
+},
 });

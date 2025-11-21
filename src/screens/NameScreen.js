@@ -13,7 +13,7 @@ export default function NameScreen({ navigation }) {
     if (!trimmed) return;
     await addUser(trimmed);
     // After addUser sets active user, navigate to List (safe to replace)
-    navigation.replace('List');
+    navigation.replace('Main');
   };
 
   return (

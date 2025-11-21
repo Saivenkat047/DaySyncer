@@ -74,14 +74,17 @@ export default function StartScreen({ navigation }) {
 
   // start / restart game
   const startGame = () => {
-    navigation.navigate('Game', { onGameEnd });
+    navigation.navigate('Game', { onGameEnd, highScore: highScore });
   };
 
   return (
     <GradientBackground>
       <View style={styles.container}>
         <View style={styles.headerRow}>
-          <Ionicons name="trophy" size={28} color="#ffd166" />
+          <TouchableOpacity 
+    onPress={() => navigation.openDrawer()}>
+          <Ionicons name="reorder-two-outline" size={28} color="#FF7A7A" />
+            </TouchableOpacity>
           <Text style={styles.title}>Catch the Balls</Text>
         </View>
 

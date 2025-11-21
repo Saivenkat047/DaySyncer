@@ -1,4 +1,7 @@
 {
   "name": "DaySyncer",
-  "displayName": "DaySyncer"
+  "displayName": "DaySyncer",
+   "react-native-google-mobile-ads": {
+    "android_app_id": "ca-app-pub-3202801120106151~4460163378"
+  }
 }

@@ -7,7 +7,7 @@ import { Ionicons } from '@react-native-vector-icons/ionicons';
 
 import LineChartComponent from '../components/LineChartComponent';
 import Snackbar from '../components/Snackbar';
-
+import BannerAds from '../ads/BannerAds';
 function simpleCalendarData(completions = [], start, goal = 30) {
   // returns an array of days starting from `start` for `goal` days
   const result = [];
@@ -141,7 +141,10 @@ const handleSnackDismiss = () => {
             <View style={styles.container}>
               <TouchableOpacity style={styles.subHeader} onPress={() => toggleContent(1)}>
                 <Text style={{ color: '#E6EEF8', fontWeight: '700' }}>Calendar</Text>
-                <Text style={{ color: '#9FB4C8' }}>{activeSub === 1 ? '^' : '>'}</Text>
+                <Text style={{ color: '#9FB4C8' }}>{activeSub === 1 ? 
+            <Ionicons name="chevron-down-outline" size={10} color="#E6EEF8" /> : 
+            <Ionicons name="caret-forward-outline" size={10} color="#E6EEF8" />
+            }</Text>
               </TouchableOpacity>
 
               {activeSub === 1 && (
@@ -169,7 +172,10 @@ const handleSnackDismiss = () => {
 
               <TouchableOpacity style={styles.subHeader} onPress={() => toggleContent(2)}>
                 <Text style={{ color: '#E6EEF8', fontWeight: '700' }}>Chart</Text>
-                <Text style={{ color: '#9FB4C8' }}>{activeSub === 2 ? '^' : '>'}</Text>
+                <Text style={{ color: '#9FB4C8' }}>{activeSub === 2 ? 
+            <Ionicons name="chevron-down-outline" size={10} color="#E6EEF8" /> : 
+            <Ionicons name="caret-forward-outline" size={10} color="#E6EEF8" />
+            }</Text>
               </TouchableOpacity>
 
               {activeSub === 2 && (difference ? <LineChartComponent data={habit.history || []} startDate={habit.startDate} />
@@ -216,6 +222,7 @@ const handleSnackDismiss = () => {
   duration={5000}
   onDismiss={handleSnackDismiss}
 />
+<BannerAds/>
       </SafeAreaView>
     </GradientBackground>
   );

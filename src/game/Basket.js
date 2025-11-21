@@ -11,7 +11,7 @@ import Animated, {
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 
 export default function Basket({ basketX, basketWidth, basketY, screenWidth = SCREEN_WIDTH }) {
-  const BASKET_W = 120;
+  const BASKET_W = 100;
   const halfW = BASKET_W / 2;
 
   // left position of basket (worklet shared value)
@@ -65,6 +65,7 @@ export default function Basket({ basketX, basketWidth, basketY, screenWidth = SC
 const styles = StyleSheet.create({
   container: {
     position: 'absolute',
+    // backgroundColor:'red',
     bottom: 60,
     left: 0,
     right: 0,
@@ -72,15 +73,15 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
   },
   basket: {
-    width: 120,
-    height: 60,
-    backgroundColor: '#444',
-    borderRadius: 14,
+    width: 100,
+    height: 50,
+    backgroundColor: '#626161ff',
+    borderRadius: 30,
     justifyContent: 'center',
     alignItems: 'center',
   },
   inner: {
-    width: 100,
+    // width: 100,
     height: 10,
     backgroundColor: 'tomato',
     borderRadius: 6,

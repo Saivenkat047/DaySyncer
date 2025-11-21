@@ -36,11 +36,13 @@ props.navigation.navigate('UserSwitcher');
           label="Habits"
           onPress={() => props.navigation.navigate('HabitsStack')}
           icon={({ color, size }) => <Ionicons name="list" size={size} color={'white'} />}
+          labelStyle={{ color: '#E6EEF8' }}
         />
         <DrawerItem
           label="Play"
           onPress={() => props.navigation.navigate('PlayStack')}
           icon={({ color, size }) => <Ionicons name="game-controller" size={size} color={'white'} />}
+          labelStyle={{ color: '#E6EEF8' }}
         />       
          {/* Separation Line */}
         {/* <View style={{ height: 1, backgroundColor: '#E0E0E0', marginVertical: 8 }} /> */}
@@ -69,7 +71,7 @@ export default function MainDrawer() {
   return (
     <Drawer.Navigator
       screenOptions={{
-        // headerShown: false,
+        headerShown: false,
         drawerStyle: { backgroundColor: '#071428' },
         drawerActiveTintColor: '#E6EEF8',
         drawerInactiveTintColor: '#9FB4C8',

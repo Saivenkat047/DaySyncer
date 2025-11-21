@@ -1,6 +1,7 @@
 // src/context/HabitContext.js
 import React, { createContext, useState, useEffect, useCallback } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { createSampleHabit } from '../utils/createSampleHabit';
 
 export const HabitContext = createContext();
 
@@ -92,23 +93,36 @@ export function HabitProvider({ children }) {
   };
 
   // ----------- ADD NEW USER (and make active) -----------
-  const addUser = async (name) => {
-    if (!name || !name.trim()) return;
-    const trimmed = name.trim();
-    if (users.includes(trimmed)) {
-      // if already exists just set active
-      await setActiveUser(trimmed);
-      return;
-    }
+const addUser = async (name) => {
+  if (!name || !name.trim()) return;
+  const trimmed = name.trim();
 
-    // add to users list and set active
-    setUsers((p) => [trimmed, ...p]);
-    await AsyncStorage.setItem(USERS_LIST_KEY, JSON.stringify([trimmed, ...users]));
-    // initialize empty habits for that user (persisted by effect when habits change after setting user)
+  // if already exists just set active
+  if (users.includes(trimmed)) {
     await setActiveUser(trimmed);
-    // ensure there's an empty key saved for consistency
-    await AsyncStorage.setItem(`@habits_${trimmed}`, JSON.stringify([]));
-  };
+    return;
+  }
+
+  // decide initial habits: only add sample if this is the very first user
+  const initialHabits = users.length < 1 ? [createSampleHabit()] : [];
+
+  // prepare new users list
+  const newUsers = [trimmed, ...users];
+
+  // persist users list first
+  try {
+    await AsyncStorage.setItem(USERS_LIST_KEY, JSON.stringify(newUsers));
+    // persist initial habits for the new user BEFORE activating them
+    await AsyncStorage.setItem(`@habits_${trimmed}`, JSON.stringify(initialHabits));
+  } catch (e) {
+    console.warn('Failed to persist user data', e);
+    // still attempt to continue: fallthrough
+  }
+
+  // update in-memory users and activate user (which will load the saved habits)
+  setUsers(newUsers);
+  await setActiveUser(trimmed);
+};
 
   // ----------- REMOVE USER -----------
   const removeUser = async (name) => {
